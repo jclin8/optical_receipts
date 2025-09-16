@@ -1,0 +1,20 @@
+<div class="space-y-6">
+
+  <!-- Table-like layout -->
+  <div class="overflow-x-auto">
+    <div class="grid grid-cols-6 gap-4">
+      <% Prescription::POSITION_OF_WEAR.each do |k, v| %>
+        <div class="p-2 mt-2 text-gray-800"><%= v %></div>
+        <div class="py-2">
+          <%= text_field_tag "prescription[position_of_wear][#{k}]",
+            @prescription.position_of_wear&.dig(k),
+            step: 0.25,
+            class: "w-30 rounded-lg border border-gray-300 p-2 text-sm text-right focus:outline-none focus:ring-0 focus:border-emerald-600 peer" 
+          %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+
+</div>

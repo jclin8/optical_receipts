@@ -1,0 +1,54 @@
+<% content_for :title, "Customers" %>
+
+<h1>Customers</h1>
+
+<form action="<%= customers_path %>" method="get" class="mb-4">
+  <label for="q" class="sr-only">Search</label>
+  <div class="relative">
+    <input id="q" name="q" type="search" class="block w-full rounded-lg border-gray-300 pl-10" placeholder="Search name / IC / member #">
+    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+      <!-- Flowbite icon slot -->
+      <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.3-4.3M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+    </div>
+  </div>
+
+  <div id="accordion-open" data-accordion="open">
+    <h2 id="acc-heading-1">
+      <button type="button" class="flex w-full items-center justify-between p-4" data-accordion-target="#acc-body-1" aria-expanded="true" aria-controls="acc-body-1">
+        <span class="font-medium">Contact Lens RX (optional)</span>
+        <svg class="w-3 h-3 shrink-0" ...></svg>
+      </button>
+    </h2>
+    <div id="acc-body-1" class="hidden" aria-labelledby="acc-heading-1">
+      <div class="p-4 border-t">
+        <%#= render "rx_row_grid", f:, json_key: :final_cl_rx %>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div id="customers">
+  <% @customers.each do |customer| %>
+    <%= render customer %>
+    <p>
+      <%= link_to "Show this customer", customer %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New customer", new_customer_path %>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

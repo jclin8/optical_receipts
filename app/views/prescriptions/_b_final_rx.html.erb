@@ -1,0 +1,47 @@
+<div class="space-y-6">
+
+  <!-- Table-like layout -->
+  <div class="overflow-x-auto">
+    <table class="mx-auto text-sm text-gray-500">
+      <thead>
+        <tr>
+          <th></th>
+          <% Prescription::RX_FIELDS.each do |rx| %>
+            <th class="text-center font-bold text-gray-800"><%= rx %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% ["R", "L"].each do |position| %>
+          <tr>
+            <td class="p-2 font-bold text-gray-800"><%= position %></td>
+            <% Prescription::RX_FIELDS.each do |rx| %>
+              <td class="px-1 py-2">
+                <%= text_field_tag "prescription[final_rx][#{position}][#{rx}]",
+                  @prescription.final_rx&.dig(position, rx),
+                  step: 0.25,
+                  class: "w-20 rounded-lg border border-gray-300 p-2 text-sm text-right focus:outline-none focus:ring-0 focus:border-emerald-600 peer" 
+                %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Remarks -->
+  <div class="relative">
+    <%= text_area_tag "prescription[final_rx][remark]", 
+      @prescription.final_rx&.dig("remark"),
+      rows: 1,
+      class: "block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-emerald-600 peer" %>
+    <label class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:text-emerald-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1">
+      Remarks
+    </label>
+  </div>
+
+    
+
+
+</div>

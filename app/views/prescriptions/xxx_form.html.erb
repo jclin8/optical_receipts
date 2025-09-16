@@ -1,0 +1,138 @@
+<!-- <%#= form_with url: nil, scope: :inputs, method: :post do |f| %> -->
+  <!-- <div class="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-3 gap-6"> -->
+    <!-- <%# 1.upto(9) do |i| %> -->
+      <!-- <div class="relative"> -->
+        <!-- <%#= f.text_field "field_#{i}", -->
+          <!-- id: "input#{i}", -->
+          <!-- placeholder: " ", -->
+          <!-- class: "peer block w-full rounded-lg border border-gray-300 bg-white px-2.5 pt-4 pb-2.5 text-sm text-gray-900 focus:border-blue-600 focus:ring-0 focus:outline-none" %> -->
+<!--  -->
+        <!-- <label for="input<%#= i %>" -->
+          <!-- class="absolute start-2 top-1/2 z-10 origin-[0] -translate-y-1/2 transform bg-white px-2 text-sm text-gray-500 duration-300 -->
+                 <!-- peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 -->
+                 <!-- peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-75 peer-focus:text-blue-600"> -->
+          <!-- Floating outlined <%#= i %> -->
+        <!-- </label> -->
+      <!-- </div> -->
+    <!-- <%# end %> -->
+  <!-- </div> -->
+<!--  -->
+  <!-- <%#= f.submit "Save", class: "mt-6 rounded-lg bg-blue-600 px-4 py-2 text-white" %> -->
+<!-- <%# end %> -->
+
+<%= form_with(model: [@prescription.customer, @prescription].compact, class: "space-y-6") do |f| %>
+  <!-- Top fields styled like customer form -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <!-- Customer select -->
+    <div class="md:col-span-2">
+      <label class="block mb-2 text-sm font-medium text-gray-900">Customer</label>
+      <%= f.collection_select :customer_id, Customer.order(:name), :id, :name,
+            { include_blank: "Select customer" },
+            class: "block w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2.5 text-sm text-gray-900 focus:border-blue-600 focus:ring-0 focus:outline-none" %>
+    </div>
+
+    <!-- RX Number -->
+    <div>
+      <div class="relative">
+        <%= f.text_field :rx_number,
+              class: "block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer",
+              placeholder: " " %>
+        <label class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1">RX Number</label>
+      </div>
+    </div>
+
+    <!-- PG Number -->
+    <div>
+      <div class="relative">
+        <%= f.text_field :pg_number,
+              class: "block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer",
+              placeholder: " " %>
+        <label class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1">PG Number</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <!-- SO Number -->
+    <div>
+      <div class="relative">
+        <%= f.text_field :so_number,
+              class: "block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer",
+              placeholder: " " %>
+        <label class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1">SO Number</label>
+      </div>
+    </div>
+
+    <!-- Dominant Eye -->
+    <div class="md:col-span-2">
+      <label class="block mb-2 text-sm font-medium text-gray-900">Dominant Eye</label>
+      <div class="flex items-center gap-6">
+        <label class="flex items-center gap-2">
+          <%= f.radio_button :dominant_eye, :right, class: "w-4 h-4 text-blue-600" %>
+          <span class="text-sm">Right</span>
+        </label>
+        <label class="flex items-center gap-2">
+          <%= f.radio_button :dominant_eye, :left, class: "w-4 h-4 text-blue-600" %>
+          <span class="text-sm">Left</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div>
+    <ul class="flex flex-wrap -mb-px text-sm font-medium text-center" id="rxTabs" data-tabs-toggle="#rxTabsContent" role="tablist">
+      <% ["Unaided VA","Current RX","Subjective RX","Final RX","Position of Wear","Final CL RX"].each_with_index do |label, i| %>
+        <li class="me-2" role="presentation">
+          <button class="inline-block p-4 border-b-2 rounded-t-lg" id="tab-<%= i %>" data-tabs-target="#pane-<%= i %>" type="button" role="tab"><%= label %></button>
+        </li>
+      <% end %>
+    </ul>
+    <div id="rxTabsContent">
+      <!-- Unaided VA -->
+      <div class="hidden p-4 bg-white rounded-lg border" id="pane-0" role="tabpanel" aria-labelledby="tab-0">
+        <%= render "rx_row_grid", f:, json_key: :unaided_va %>
+      </div>
+
+      <!-- Current RX -->
+      <div class="hidden p-4 bg-white rounded-lg border" id="pane-1" role="tabpanel" aria-labelledby="tab-1">
+        <%= render "rx_row_grid", f:, json_key: :current_rx %>
+      </div>
+
+      <!-- Subjective RX -->
+      <div class="hidden p-4 bg-white rounded-lg border" id="pane-2" role="tabpanel" aria-labelledby="tab-2">
+        <%= render "rx_row_grid", f:, json_key: :subjective_rx %>
+      </div>
+
+      <!-- Final RX -->
+      <div class="hidden p-4 bg-white rounded-lg border" id="pane-3" role="tabpanel" aria-labelledby="tab-3">
+        <%= render "rx_row_grid", f:, json_key: :final_rx %>
+      </div>
+
+      <!-- Position of Wear -->
+      <div class="hidden p-4 bg-white rounded-lg border" id="pane-4" role="tabpanel" aria-labelledby="tab-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <% [["Pantosopic Tilt","pantoscopic_tilt"],["Wrap Angle","wrap_angle"],["Vertex Distance","vertex_distance"],["Working Distance","working_distance"],["Corridor","corridor"]].each do |label, key| %>
+            <div>
+              <label class="block mb-2 text-sm font-medium text-gray-900"><%= label %></label>
+              <input name="prescription[position_of_wear][<%= key %>]" class="block w-full rounded-lg border-gray-300" type="text"
+                value="<%= (f.object.position_of_wear || {})[key] %>">
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Final CL RX -->
+      <div class="hidden p-4 bg-white rounded-lg border" id="pane-5" role="tabpanel" aria-labelledby="tab-5">
+        <%= render "rx_row_grid", f:, json_key: :final_cl_rx %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Action Bar -->
+  <div class="sticky bottom-0 bg-white/90 backdrop-blur border-t py-3">
+    <div class="flex items-center justify-end gap-3">
+      <%= f.submit "Save", class: "px-4 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700" %>
+    </div>
+  </div>
+<% end %>

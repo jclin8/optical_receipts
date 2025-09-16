@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  customer: one
+  rx_no: MyString
+  pg_no: MyString
+  so_number: MyString
+  dominant_eye: 1
+  unaided_va: 
+  current_rx: 
+  subjective_rx: 
+  final_rx: 
+  position_of_wear: 
+  final_cl_rx: 
+
+two:
+  customer: two
+  rx_no: MyString
+  pg_no: MyString
+  so_number: MyString
+  dominant_eye: 1
+  unaided_va: 
+  current_rx: 
+  subjective_rx: 
+  final_rx: 
+  position_of_wear: 
+  final_cl_rx: 

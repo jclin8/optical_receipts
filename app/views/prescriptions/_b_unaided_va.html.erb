@@ -1,0 +1,35 @@
+<div class="space-y-6">
+
+  <!-- Table-like layout -->
+  <div class="overflow-x-auto">
+    <table class="mx-auto text-sm text-gray-500">
+      <thead>
+        <tr>
+          <th></th>
+          <% Prescription::UNAIDED_VA.values.each do |uv| %>
+            <th class="text-center font-bold text-gray-800"><%= uv %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% ["R", "L", "BE"].each do |position| %>
+          <tr>
+            <td class="p-2 font-bold text-gray-800"><%= position %></td>
+            <% Prescription::UNAIDED_VA.each do |k, v| %>
+              <% if position == "BE" && k == "PH" %>
+                <td></td>
+              <% else %>
+                <td class="px-1 py-2">
+                  <%= text_field_tag "prescription[unaided_va][#{position}][#{k}]",
+                    @prescription.unaided_va&.dig(position, k),
+                    step: 0.25,
+                    class: "w-30 rounded-lg border border-gray-300 p-2 text-sm text-right focus:outline-none focus:ring-0 focus:border-emerald-600 peer" 
+                  %>
+              <% end %>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<section class="mx-auto max-w-5xl">
+  <h1 class="mb-6 text-3xl font-semibold tracking-tight">Add a new prescription</h1>
+
+  <!-- Card -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <%= form_with(model: @prescription, local: true, class: "grid grid-cols-3 gap-6 md:grid-cols-3") do |form| %>
+
+      <% if @prescription.errors.any? %>
+        <div style="color: red">
+          <h2><%= pluralize(@prescription.errors.count, "error") %> prohibited this customer from being saved:</h2>
+        
+          <ul>
+            <% @prescription.errors.each do |error| %>
+              <li><%= error.full_message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="col-span-2">
+        <div class="relative">
+          <%= form.collection_select :customer_id, @customers, :id, :name,
+                { prompt: "Select customer" },
+                { class: "peer block w-full rounded-lg border border-gray-300 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-0" } %>
+          <%= form.label :customer_id, "Customer", class: "absolute start-1 z-10 origin-[0] -translate-y-4 scale-75 bg-white px-2 text-sm text-gray-500 transition duration-300 peer-focus:-translate-y-4 peer-focus:scale-75 peer-focus:text-emerald-600 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 top-2" %>
+        </div>
+      </div>
+
+      <!-- Dominant Eye -->
+      <div class="relative">
+        <div class="peer flex items-center justify-start w-full rounded-lg border border-gray-300 bg-transparent px-2.5 pb-2.5 pt-4 h-[48px]">
+          <label class="flex items-center cursor-pointer mr-6">
+            <%= form.radio_button :dominant_eye, :right, class: "text-emerald-600 focus:ring-emerald-500" %>
+            <span class="ml-2 text-sm">Right</span>
+          </label>
+          <label class="flex items-center cursor-pointer">
+            <%= form.radio_button :dominant_eye, :left, class: "text-emerald-600 focus:ring-emerald-500" %>
+            <span class="ml-2 text-sm">Left</span>
+          </label>
+          
+        </div>
+        <%= form.label :dominant_eye, "Dominant Eye",
+          class: "absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2
+                  peer-focus:text-emerald-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                  peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1" %>
+      </div>
+      
+      <!-- Empty spacer on mobile so it still looks balanced -->
+      <div class="hidden md:block"></div>
+
+      <!-- RX -->
+      <div class="relative">
+        <%= form.text_field :rx_number,
+          class: "block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-emerald-600 peer",
+          required: true %>
+        <%= form.label :rx_number, "Current RX Number", class: "absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:text-emerald-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1" %>
+      </div>
+
+      <!-- PG -->
+      <div class="relative">
+        <%= form.text_field :pg_number,
+          class: "block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-emerald-600 peer",
+          required: true %>
+        <%= form.label :pg_number, "PG Number", class: "absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:text-emerald-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1" %>
+      </div>
+
+      <!-- SO -->
+      <div class="relative">
+        <%= form.text_field :so_number,
+          class: "block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-emerald-600 peer",
+          required: true %>
+        <%= form.label :so_number, "SO Number", class: "absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:text-emerald-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1" %>
+      </div>
+
+      <!-- Tabs -->
+      <div class="col-span-3">
+        <div class="mb-4 border-b border-gray-200 dark:border-gray-700">
+            <ul class="flex flex-wrap -mb-px text-sm font-medium text-center" id="default-styled-tab" data-tabs-toggle="#default-styled-tab-content" data-tabs-active-classes="text-emerald-600 hover:text-emerald-600 dark:text-emerald-500 dark:hover:text-emerald-500 border-emerald-600 dark:border-emerald-500" data-tabs-inactive-classes="dark:border-transparent text-gray-500 hover:text-gray-600 dark:text-gray-400 border-gray-100 hover:border-gray-300 dark:border-gray-700 dark:hover:text-gray-300" role="tablist">
+              <% ["Unaided VA","Current RX","Subjective RX","Final RX","Position of Wear","Final CL RX"].each_with_index do |label, i| %>
+                <li class="me-2" role="presentation">
+                    <button class="inline-block p-4 border-b-2 rounded-t-lg" id="profile-styled-tab" data-tabs-target="#styled-<%= i %>" type="button" role="tab"><%= label %></button>
+                </li>
+              <% end %>
+            </ul>
+        </div>
+        <div id="default-styled-tab-content">
+            <div class="hidden p-4 rounded-lg bg-gray-50" id="styled-0" role="tabpanel" aria-labelledby="pane-0-tab">
+              <%= render "b_unaided_va", f: form %>
+            </div>
+            <div class="hidden p-4 rounded-lg bg-gray-50" id="styled-1" role="tabpanel" aria-labelledby="pane-1-tab">
+              <%= render "b_current_rx", f: form %>
+            </div>
+            <div class="hidden p-4 rounded-lg bg-gray-50" id="styled-2" role="tabpanel" aria-labelledby="pane-2-tab">
+              <%= render "b_subjective_rx", f: form %>
+            </div>
+            <div class="hidden p-4 rounded-lg bg-gray-50" id="styled-3" role="tabpanel" aria-labelledby="pane-3-tab">
+              <%= render "b_final_rx", f: form %>
+            </div>
+            <div class="hidden p-4 rounded-lg bg-gray-50" id="styled-4" role="tabpanel" aria-labelledby="pane-4-tab">
+              <%= render "b_position_wear", f: form %>
+            </div>
+            <div class="hidden p-4 rounded-lg bg-gray-50" id="styled-5" role="tabpanel" aria-labelledby="pane-5-tab">
+              <%= render "b_final_cl_rx", f: form %>
+            </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <%= form.submit "Save", class: "float-right inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-300" %>
+      </div>
+    <% end %>
+  </div>
+</section>
