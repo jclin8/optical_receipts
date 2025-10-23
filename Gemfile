@@ -54,7 +54,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem "view_component", "~> 3.12"
+  gem "view_component", "~> 4.1"
 
   # N+1 query
   gem "bullet"
